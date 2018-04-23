@@ -6,4 +6,4 @@ To enable App Group in Xcode:
 
 ![App Group Example](https://github.com/Noble-Six/SDKExample/blob/master/AppGroupExample.png)
 
-This [The Apple Programming Guide](https://developer.apple.com/library/content/documentation/General/Conceptual/ExtensibilityPG/ExtensionScenarios.html#//apple_ref/doc/uid/TP40014214-CH21-SW6) describes how it works and how to use app group to shares your data.
+This [Apple Programming Guide](https://developer.apple.com/library/content/documentation/General/Conceptual/ExtensibilityPG/ExtensionScenarios.html#//apple_ref/doc/uid/TP40014214-CH21-SW6) describes how it works and how to use app group to shares your data.
