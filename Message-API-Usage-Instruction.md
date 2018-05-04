@@ -24,7 +24,7 @@ Message API supports real-time post/delete/list features
 
 - [File Download](#file-download)
     - [simple files](#download-simple-files)
-    - [into particular directory](#download-files-in-particular-destination)
+    - [into particular directory](#download-files-into-particular-destination)
     - [with progress handler](#download-files-with-progress-handler)
     - [thumb nail](#download-thumb-nails)
     - [thumb nail into particular directory](#download-thumb-nails-into-particular-destination)
@@ -272,7 +272,7 @@ spark.messages.onEvent = { messageEvent in
     }
 }
 ```
-### Download files in particular destination
+### Download files into particular destination
 receive a message contains files, and download files into particular destination directory.
 ```swift
 spark.messages.onEvent = { messageEvent in
