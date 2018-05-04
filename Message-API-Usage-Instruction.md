@@ -30,7 +30,7 @@ Message API supports real-time post/delete/list features
     - [thumb nail into particular directory](#download-thumb-nail-in-particular-destination)
     - [thumb nail with progress handler](#download-thumb-nail-with-progress-handler)
 
-## Post text message
+## Post Text Message
 ### Post text message to person id
 post a simple text message to a person with personId.
 ```swift
@@ -76,7 +76,7 @@ spark.messages.post(roomId: "{roomId}", text: "text..."){ response in
 }
 ```
 
-## Post mentions
+## Post Mentions
 mentions could be person mention type or group mention type, could make an array contains both.
 ### Post single mentions
 post a message include person mention type items.
@@ -116,7 +116,7 @@ spark.messages.post(roomId: "{roomId}", text: "text...", mentions: mentionArray)
 }
 ```
 
-## Post files
+## Post Files
 ### Post simple files
 created two local files with local file paths, and post a message contains those files
 ```swift
