@@ -118,7 +118,7 @@ spark.messages.post(roomId: "{roomId}", text: "text...", mentions: mentionArray)
 
 ## Post Files
 ### Post simple files
-created two local files with local paths, and post a message contains those files
+created two local file items with local paths, and post a message contains those files
 ```swift
 let fileItem1 = LocalFile.init(path: "{local file path}")
 let fileItem2 = LocalFile.init(path: "{local file path}", name: "{file name}", mime: "{file mime type}")
@@ -153,7 +153,7 @@ spark.messages.post(roomId: "{room id}", text: "{text...}", files: [fileItem]){ 
 }
 ```
 ### Post files with thumb nail
-created a file with thumbnail, and post message contains that file.
+created a file item with thumbnail, and post message contains that file.
 ```swift
 let fileThumb = LocalFile.Thumbnail.init(path: "{file path}", mime: "{mime type}", width: 320, height: 400)
 guard let fileItem  = LocalFile.init(path: "{local file path}", name: "{file name}", mime: "{file mime type}", 
