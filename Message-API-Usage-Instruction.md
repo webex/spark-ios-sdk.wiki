@@ -3,11 +3,11 @@ Message API supports real-time post/delete/list features
 - [Features & Usage](#features--usage)
 
 # Features & Usage
-- [Post Message](#post-simple-text)
-    - [Texts](#post-simple-text)
-        - [to person id](#post-simple-text-to-person-id) 
-        - [to person email](#post-simple-text-to-person-email)
-        - [to room](#post-simple-text-to-a-room)
+- [Post Messages](#post-text-message)
+    - [Text message](#post-text-message)
+        - [to person id](#post-text-message-to-person-id) 
+        - [to person email](#post-text-message-to-person-email)
+        - [to room](#post-text-message-to-a-room)
     - [Mentions](#post-mentions)
         - [single mentions](#post-single-mentions)
         - [group mention](#post-a-group-mention)
@@ -30,8 +30,8 @@ Message API supports real-time post/delete/list features
     - [thumb nail into particular directory](#download-thumb-nail-in-particular-destination)
     - [thumb nail with progress handler](#download-thumb-nail-with-progress-handler)
 
-## Post simple text
-### Post simple text to person id
+## Post text message
+### Post text message to person id
 post a simple text message to a person with personId.
 ```swift
 spark.messages.post(personId: "{personId}", text: "text..."){ response in
@@ -45,7 +45,7 @@ spark.messages.post(personId: "{personId}", text: "text..."){ response in
      }
 }
 ```
-### Post simple text to person email
+### Post text message to person email
 post a simple text message to a person with personEmail.
 ```swift
 guard let emailAddress = EmailAddress.fromString("{person email address}") else{ return }
@@ -61,8 +61,8 @@ spark.messages.post(personEmail: emailAddress, text: "text..."){ response in
      }
 }
 ```
-### Post simple text to a room
-post a simple text message to a room with roomId.
+### Post text message to a room
+post a text message to a room with roomId.
 ```swift
 spark.messages.post(roomId: "{roomId}", text: "text..."){ response in
      switch response.result {
