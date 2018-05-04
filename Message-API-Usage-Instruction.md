@@ -296,7 +296,7 @@ spark.messages.onEvent = { messageEvent in
 }
 ```
 ### Download files with progress handler
-receive a message contains files, and download files with download progress.
+receive a message contains files, and download files with download progress handlers.
 ```swift
 spark.messages.onEvent = { messageEvent in
     switch messageEvent{
