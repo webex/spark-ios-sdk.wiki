@@ -20,7 +20,7 @@ Message API supports real-time post/delete/list features
     - [before one date point](#list-messages-before-one-date-point)
     - [before one message](#list-messages-before-one-particular-message)
     - [mentioned me](#list-messages-that-mentioned-me)
-- [Receive Message Event](#message-reception-events)
+- [Receive Message Events](#message-reception-events)
 
 - [File Download](#file-download)
     - [simple file](#download-simple-file)
