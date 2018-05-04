@@ -7,7 +7,7 @@ Message API supports real-time post/delete/list features
     - [Texts](#post-simple-text)
         - [to person id](#post-simple-text-to-person-id) 
         - [to person email](#post-simple-text-to-person-email)
-        - [to room id](#post-simple-text-to-a-room)
+        - [to room](#post-simple-text-to-a-room)
     - [Mentions](#post-mentions)
         - [single mentions](#post-single-mentions)
         - [group mention](#post-a-group-mention)
