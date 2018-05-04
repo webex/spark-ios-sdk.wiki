@@ -1,4 +1,4 @@
-Message API supports real-time post/delete/list features
+Message API supports real-time post/delete/list/reception features
 
 - [Features & Usage](#features--usage)
 
