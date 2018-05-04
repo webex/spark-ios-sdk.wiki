@@ -23,12 +23,12 @@ Message API supports real-time post/delete/list features
 - [Receive Message Events](#message-reception-events)
 
 - [File Download](#file-download)
-    - [simple file](#download-simple-file)
-    - [into particular directory](#download-file-in-particular-destination)
-    - [with progress handler](#download-file-with-progress-handler)
-    - [thumb nail](#download-simple-thumb-nail)
-    - [thumb nail into particular directory](#download-thumb-nail-in-particular-destination)
-    - [thumb nail with progress handler](#download-thumb-nail-with-progress-handler)
+    - [simple files](#download-simple-files)
+    - [into particular directory](#download-files-in-particular-destination)
+    - [with progress handler](#download-files-with-progress-handler)
+    - [thumb nail](#download-thumb-nails)
+    - [thumb nail into particular directory](#download-thumb-nails-into-particular-destination)
+    - [thumb nail with progress handler](#download-thumb-nails-with-progress-handler)
 
 ## Post Text Message
 ### Post text message to person id
@@ -250,7 +250,7 @@ spark.messages.onEvent = { messageEvent in
 ```
 
 ## File Download
-### Download simple file
+### Download simple files
 receive a message contains files, and download files.
 ```swift
 spark.messages.onEvent = { messageEvent in
@@ -272,7 +272,7 @@ spark.messages.onEvent = { messageEvent in
     }
 }
 ```
-### Download file in particular destination
+### Download files in particular destination
 receive a message contains files, and download files into particular destination directory.
 ```swift
 spark.messages.onEvent = { messageEvent in
@@ -295,7 +295,7 @@ spark.messages.onEvent = { messageEvent in
     }
 }
 ```
-### Download file with progress handler
+### Download files with progress handler
 receive a message contains files, and download files with download progress.
 ```swift
 spark.messages.onEvent = { messageEvent in
@@ -319,7 +319,7 @@ spark.messages.onEvent = { messageEvent in
     }
 }
 ```
-### Download simple thumb nail
+### Download thumb nails
 ```swift
 spark.messages.onEvent = { messageEvent in
     switch messageEvent{
@@ -340,13 +340,13 @@ spark.messages.onEvent = { messageEvent in
     }
 }
 ```
-### Download thumb nail in particular destination
+### Download thumb nails into particular destination
 ```swift
 spark.messages.onEvent = { messageEvent in
     switch messageEvent{
     case .messageReceived(let message):
         let destination = URL.init(string: "{destination directory}")
-        if let files = message.files && fiel{
+        if let files = message.files {
             for file in files {
                spark.messages.downloadThumbnail(for: file, to: destination) { result in
                     if let localUrl = result.data{
@@ -362,7 +362,7 @@ spark.messages.onEvent = { messageEvent in
     }
 }
 ```
-### Download thumb nail with progress handler
+### Download thumb nails with progress handler
 ```swift
 spark.messages.onEvent = { messageEvent in
     switch messageEvent{
