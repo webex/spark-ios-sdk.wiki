@@ -118,7 +118,7 @@ spark.messages.post(roomId: "{roomId}", text: "text...", mentions: mentionArray)
 
 ## Post Files
 ### Post simple files
-created two local files with local file paths, and post a message contains those files
+created two local files with local paths, and post a message contains those files
 ```swift
 let fileItem1 = LocalFile.init(path: "{local file path}")
 let fileItem2 = LocalFile.init(path: "{local file path}", name: "{file name}", mime: "{file mime type}")
@@ -136,7 +136,7 @@ spark.messages.post(roomId: "{room id}", text: "{text...}", files: fileArray){ r
 }
 ```
 ### Post files with uploading progress
-created a file item with local file path. Post message with that file, and watch uploading progress.
+created a file item with local path. Post message with that file, and watch uploading progress.
 ```swift
 guard let fileItem  = LocalFile.init(path: "{local file path}", name: "{file name}", mime: "{file mime type}", 
     progressHandler: { (progress) in // progress as double }) else {return}
