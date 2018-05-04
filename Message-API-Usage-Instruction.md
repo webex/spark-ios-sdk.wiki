@@ -20,7 +20,7 @@ Message API supports real-time post/delete/list features
     - [before one date point](#list-messages-before-one-date-point)
     - [before one message](#list-messages-before-one-particular-message)
     - [mentioned me](#list-messages-that-mentioned-me)
-- [Receive Message](#message-reception)
+- [Receive Message Event](#message-reception-events)
 
 - [File Download](#file-download)
     - [simple file](#download-simple-file)
@@ -234,7 +234,7 @@ spark.messages.list(roomId: "{room id}", max: 50, mentionedPeople: mentioned) { 
 }
 ```
 
-## Message Reception
+## Message Reception Events
 message reception with two events, messageReceived and messageDeleted.
 ```swift
 spark.messages.onEvent = { messageEvent in
