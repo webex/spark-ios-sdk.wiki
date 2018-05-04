@@ -219,7 +219,7 @@ spark.messages.list(roomId: "{room id}", before: beforeMessage, max: 50) { respo
 }
 ```
 ### List messages that mentioned me
-list messages that mentioned me in a group room with roomId. 
+list messages that mentioned me in a group room with roomId, the 'max' is the maximum count expect to return. 
 ```swift 
 let mentioned = Mention.person("me")
 spark.messages.list(roomId: "{room id}", max: 50, mentionedPeople: mentioned) { response in
