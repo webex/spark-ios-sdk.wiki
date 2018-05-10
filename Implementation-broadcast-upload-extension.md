@@ -20,8 +20,42 @@ end
 
 3. In Xcode, you will find SampleHandle.swift in your project broadcast extension folder. Use SDK broadcast extension API to make the screen share feature work. There is a simple example of API usage:[API Demo](https://github.com/webex/spark-ios-sdk-example/blob/develop/KitchenSinkBroadcastExtension/SampleHandler.swift). Also, you need adding your app and your extension into same App Group and pass the App Group Identifier to SDK. See this wiki for setting up an app group [setting up an app group](https://github.com/webex/spark-ios-sdk/wiki/Set-up-an-App-Group).
 
-4. In containing app side, use a new MediaOption constructor MediaOption.audioVideoScreenShare(video: , screenShare: , applicationGroupIdentifier: ) to init a call with sending screen share ability. Using call.oniOSBroadcastingChanged call back to observe user's broadcast extension is connected or not. After broadcast extension connected, simply use call.startSharing(completionHandler:) and call.stopSharing(completionHandler:) to sharing your screen with other participants.
-You can find the complete demo App on this GitHub [repo](https://github.com/webex/spark-ios-sdk-example/).
+4. In containing app, use a new MediaOption constructor init a call with sending screen share ability.
+```swift
+spark.phone.dial("coworker@acm.com", option: MediaOption.audioVideoScreenShare(video: ..., screenShare: ..., applicationGroupIdentifier: "group.your.application.group.identifier"))) { 
+    ret in
+    //...
+}
+```
+Using call.oniOSBroadcastingChanged call back to observe user's broadcast extension is connected or not.
+```swift
+call.oniOSBroadcastingChanged = {
+    event in
+    switch event {
+        case .extensionConnected :
+            //....
+            break
+        case .extensionDisconnected:
+            //...
+            break
+    }
+}
+```
+After broadcast extension connected, simply use
+```swift
+call.startSharing() {
+    error in
+    // ...
+}
+```
+to sharing your screen and 
+```swift
+call.stopSharing() {
+    error in
+    // ...
+}
+```
+to stop sharing with other participants.You can find the complete demo App on this GitHub [repo](https://github.com/webex/spark-ios-sdk-example/).
 
 
 5. Run your Broadcast extension:
