@@ -18,7 +18,74 @@ target 'SDKExampleBroadcastExtension' do
 end
 ```
 
-3. In Xcode, you will find SampleHandle.swift in your project broadcast extension folder. Use SDK broadcast extension API to make the screen share feature work. There is a simple example of API usage:[API Demo](https://github.com/webex/spark-ios-sdk-example/blob/develop/KitchenSinkBroadcastExtension/SampleHandler.swift). Also, you need adding your app and your extension into same App Group and pass the App Group Identifier to SDK. See this wiki for setting up an app group [setting up an app group](https://github.com/webex/spark-ios-sdk/wiki/Set-up-an-App-Group).
+3. In Xcode, you will find SampleHandle.swift in your project broadcast extension folder. Use SDK broadcast extension API to make the screen share feature work. 
+Start broadcast when your extension gets ready. Also, you need adding your app and your extension into same App Group and pass the App Group Identifier to SDK. See this wiki for setting up an app group [setting up an app group](https://github.com/webex/spark-ios-sdk/wiki/Set-up-an-App-Group).
+```swift
+SparkBroadcastExtension.sharedInstance.start(applicationGroupIdentifier: "group.your.application.group.identifier") {
+   error in
+   //...     
+}
+```
+Finish broadcast screen when extension ended or whenever you want.
+```swift
+override func broadcastFinished() {
+    // User has requested to finish the broadcast.
+    SparkBroadcastExtension.sharedInstance.finish()
+}
+```
+When system deliver video sample buffer to your extension, call the SDK
+```swift
+override func processSampleBuffer(_ sampleBuffer: CMSampleBuffer, with sampleBufferType: RPSampleBufferType) {
+    switch sampleBufferType {
+        case RPSampleBufferType.video:
+            // Handle video sample buffer
+            SparkBroadcastExtension.sharedInstance.handleVideoSampleBuffer(sampleBuffer: sampleBuffer)
+            break
+        case RPSampleBufferType.audioApp:
+            // Handle audio sample buffer for app audio
+            break
+        case RPSampleBufferType.audioMic:
+            // Handle audio sample buffer for mic audio
+            break
+    }
+}
+```
+to handle it.
+And you can observe the broadcast server state change and do something when received some error coming from your containing app.
+```swift
+SparkBroadcastExtension.sharedInstance.onError = {
+                    error in
+                    switch error {
+                    case .illegalOperation(let reason):
+                        // The request is illegal.
+                        break
+                    case .illegalStatus(let reason):
+                        // The request is in an illegal status.
+                        break
+                    case .serviceFailed(let code, let reason):
+                        // A request to Spark SDK containing app failed.
+                        break
+                    }
+                }
+
+SparkBroadcastExtension.sharedInstance.onStateChange = {
+                    state in
+                    switch state {
+                    case .Initiated:
+                        break
+                    case .Broadcasting:
+                        //Connected with the containing app broadcast server.
+                        break
+                    case .Suspended:
+                        //The containing app broadcast server connection is suspended.
+                        break
+                    case .Stopped:
+                        break
+                    }
+                    
+                }
+```
+Here is a simple example of these APIs usage:[API Demo](https://github.com/webex/spark-ios-sdk-example/blob/develop/KitchenSinkBroadcastExtension/SampleHandler.swift).
 
 4. In containing app, use a new MediaOption constructor init a call with sending screen share ability.
 ```swift
